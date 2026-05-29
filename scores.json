@@ -1,0 +1,228 @@
+{
+  "TIA feat. Le Thien Hieu - Ai Dua Em Ve (Cukak Remix) (Agnes Tachyon Low Cortisol Edit) (Cut Ver.)||Low Cortisol Normal": [
+    {
+      "score": 29150,
+      "grade": "A",
+      "max_combo": 106,
+      "accuracy": 91.67,
+      "stats": {
+        "PERFECT": 93,
+        "GREAT": 12,
+        "GOOD": 1,
+        "MISS": 0
+      },
+      "date": "2026-05-26 22:23"
+    },
+    {
+      "score": 25550,
+      "grade": "B",
+      "max_combo": 106,
+      "accuracy": 80.35,
+      "stats": {
+        "PERFECT": 75,
+        "GREAT": 30,
+        "GOOD": 1,
+        "MISS": 0
+      },
+      "date": "2026-05-27 01:59"
+    }
+  ],
+  "TIA feat. Le Thien Hieu - Ai Dua Em Ve (Cukak Remix) (Agnes Tachyon Low Cortisol Edit) (Cut Ver.)||High Cortisol Normal": [
+    {
+      "score": 36700,
+      "grade": "A",
+      "max_combo": 79,
+      "accuracy": 120.35,
+      "stats": {
+        "PERFECT": 112,
+        "GREAT": 7,
+        "GOOD": 0,
+        "MISS": 1
+      },
+      "date": "2026-05-27 00:53"
+    },
+    {
+      "score": 36650,
+      "grade": "S",
+      "max_combo": 120,
+      "accuracy": 119.82,
+      "stats": {
+        "PERFECT": 111,
+        "GREAT": 8,
+        "GOOD": 1,
+        "MISS": 0
+      },
+      "date": "2026-05-27 01:22"
+    },
+    {
+      "score": 34500,
+      "grade": "S",
+      "max_combo": 120,
+      "accuracy": 112.28,
+      "stats": {
+        "PERFECT": 100,
+        "GREAT": 20,
+        "GOOD": 0,
+        "MISS": 0
+      },
+      "date": "2026-05-27 01:15"
+    },
+    {
+      "score": 34200,
+      "grade": "A",
+      "max_combo": 73,
+      "accuracy": 111.58,
+      "stats": {
+        "PERFECT": 100,
+        "GREAT": 17,
+        "GOOD": 2,
+        "MISS": 1
+      },
+      "date": "2026-05-27 01:27"
+    },
+    {
+      "score": 29350,
+      "grade": "A",
+      "max_combo": 42,
+      "accuracy": 94.91,
+      "stats": {
+        "PERFECT": 84,
+        "GREAT": 12,
+        "GOOD": 13,
+        "MISS": 10
+      },
+      "date": "2026-05-27 01:02"
+    }
+  ],
+  "Korone Pochi x Nanahira - Big Cheese! (Cut Ver.)||Hard": [
+    {
+      "score": 185250,
+      "grade": "B",
+      "max_combo": 502,
+      "accuracy": 83.33,
+      "stats": {
+        "PERFECT": 532,
+        "GREAT": 202,
+        "GOOD": 29,
+        "MISS": 2
+      },
+      "date": "2026-05-27 03:21"
+    }
+  ],
+  "TIA feat. Le Thien Hieu - Ai Dua Em Ve (Cukak Remix) (Agnes Tachyon Low Cortisol Edit) (Cut Ver.)||High Cortisol Insane": [
+    {
+      "score": 111900,
+      "grade": "A",
+      "max_combo": 213,
+      "accuracy": 136.02,
+      "stats": {
+        "PERFECT": 293,
+        "GREAT": 74,
+        "GOOD": 20,
+        "MISS": 10
+      },
+      "date": "2026-05-27 03:23"
+    }
+  ],
+  "NAKISO feat. Hatsune Miku - Retry Now||Advanced": [
+    {
+      "score": 266650,
+      "grade": "A",
+      "max_combo": 503,
+      "accuracy": 90.61,
+      "stats": {
+        "PERFECT": 800,
+        "GREAT": 188,
+        "GOOD": 27,
+        "MISS": 8
+      },
+      "date": "2026-05-27 03:33"
+    }
+  ],
+  "Various Artists - Umapyoi Densetsu (Game Ver.)||Short Distance [1200m]": [
+    {
+      "score": 0,
+      "grade": "F",
+      "max_combo": 0,
+      "accuracy": 0.0,
+      "stats": {
+        "PERFECT": 0,
+        "GREAT": 0,
+        "GOOD": 0,
+        "MISS": 0
+      },
+      "date": "2026-05-28 13:40"
+    },
+    {
+      "score": 0,
+      "grade": "F",
+      "max_combo": 0,
+      "accuracy": 0.0,
+      "stats": {
+        "PERFECT": 0,
+        "GREAT": 0,
+        "GOOD": 0,
+        "MISS": 259
+      },
+      "date": "2026-05-28 13:40"
+    }
+  ],
+  "Hanasaka Yui (CV: M.A.O) - Harumachi Clover (TV Size)||riu's MX": [
+    {
+      "score": 75150,
+      "grade": "C",
+      "max_combo": 181,
+      "accuracy": 77.11,
+      "stats": {
+        "PERFECT": 217,
+        "GREAT": 91,
+        "GOOD": 15,
+        "MISS": 4
+      },
+      "date": "2026-05-29 22:38"
+    },
+    {
+      "score": 74200,
+      "grade": "C",
+      "max_combo": 87,
+      "accuracy": 76.34,
+      "stats": {
+        "PERFECT": 216,
+        "GREAT": 89,
+        "GOOD": 10,
+        "MISS": 12
+      },
+      "date": "2026-05-28 15:25"
+    }
+  ],
+  "Hanasaka Yui (CV: M.A.O) - Harumachi Clover (TV Size)||EZ": [
+    {
+      "score": 35450,
+      "grade": "B",
+      "max_combo": 132,
+      "accuracy": 89.95,
+      "stats": {
+        "PERFECT": 111,
+        "GREAT": 20,
+        "GOOD": 1,
+        "MISS": 0
+      },
+      "date": "2026-05-29 18:23"
+    }
+  ],
+  "Korone Pochi x Nanahira - Big Cheese! (Cut Ver.)||Say Big Cheese!": [
+    {
+      "score": 288000,
+      "grade": "B",
+      "max_combo": 679,
+      "accuracy": 88.53,
+      "stats": {
+        "PERFECT": 847,
+        "GREAT": 245,
+        "GOOD": 32,
+        "MISS": 9
+      },
+      "date": "2026-05-29 22:45"
+    }
+  ]
+}

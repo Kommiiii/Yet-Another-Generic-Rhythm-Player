@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+assets/beatmaps/
+assets/songs/
+scores.json
+settings.json

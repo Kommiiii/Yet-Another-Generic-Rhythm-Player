@@ -1,0 +1,19 @@
+{
+    "KEYS": [
+        115,
+        100,
+        107,
+        108
+    ],
+    "music_vol": 0.5,
+    "sfx_vol": 0.8,
+    "scroll_speed": 24,
+    "audio_offset": 0,
+    "show_early_late": false,
+    "show_perfect": true,
+    "show_great": true,
+    "show_good": true,
+    "hitsound_vol": 0.1,
+    "bg_dim": 0.7,
+    "fullscreen": false
+}
