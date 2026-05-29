@@ -1,6 +1,10 @@
 __pycache__/
 *.pyc
-assets/beatmaps/
-assets/songs/
+.idea/
+build/
+dist/
+main.spec
 scores.json
 settings.json
+assets/beatmaps/
+assets/songs/
