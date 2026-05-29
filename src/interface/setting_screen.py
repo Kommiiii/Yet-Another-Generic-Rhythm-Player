@@ -55,36 +55,40 @@ class GlobalSettingsMenu:
         self.waiting_for_key = -1
 
         # AUDIO
-        self.btn_vol_dn = Button(550, 150, 40, 40, "-")
-        self.btn_vol_up = Button(850, 150, 40, 40, "+")
-        self.btn_hs_dn = Button(550, 210, 40, 40, "-")
-        self.btn_hs_up = Button(850, 210, 40, 40, "+")
+        self.btn_vol_dn = Button(550, 140, 40, 40, "-")
+        self.btn_vol_up = Button(850, 140, 40, 40, "+")
+        self.btn_hs_dn = Button(550, 190, 40, 40, "-")
+        self.btn_hs_up = Button(850, 190, 40, 40, "+")
 
         # GAMEPLAY
-        self.btn_dim_dn = Button(550, 310, 40, 40, "-")
-        self.btn_dim_up = Button(850, 310, 40, 40, "+")
-        self.btn_spd_dn = Button(550, 370, 40, 40, "-")
-        self.btn_spd_up = Button(850, 370, 40, 40, "+")
+        self.btn_dim_dn = Button(550, 270, 40, 40, "-")
+        self.btn_dim_up = Button(850, 270, 40, 40, "+")
+        self.btn_spd_dn = Button(550, 320, 40, 40, "-")
+        self.btn_spd_up = Button(850, 320, 40, 40, "+")
 
-        # OFFSET
-        self.btn_off_m5 = Button(510, 470, 50, 40, "-5")
-        self.btn_off_m1 = Button(570, 470, 50, 40, "-1")
-        self.btn_off_p1 = Button(820, 470, 50, 40, "+1")
-        self.btn_off_p5 = Button(880, 470, 50, 40, "+5")
+        # Aligned perfectly with the center X (720) of the other boxes
+        ind_text = "ON" if SETTINGS.get("show_early_late", True) else "OFF"
+        self.btn_ind_tog = Button(640, 370, 160, 40, ind_text)
+
+        # CALIBRATION
+        self.btn_off_m5 = Button(510, 450, 50, 40, "-5")
+        self.btn_off_m1 = Button(570, 450, 50, 40, "-1")
+        self.btn_off_p1 = Button(820, 450, 50, 40, "+1")
+        self.btn_off_p5 = Button(880, 450, 50, 40, "+5")
 
         # KEYBINDS
         self.key_btns = [
-            Button(605, 550, 50, 40, pygame.key.name(SETTINGS["KEYS"][0]).upper()),
-            Button(665, 550, 50, 40, pygame.key.name(SETTINGS["KEYS"][1]).upper()),
-            Button(725, 550, 50, 40, pygame.key.name(SETTINGS["KEYS"][2]).upper()),
-            Button(785, 550, 50, 40, pygame.key.name(SETTINGS["KEYS"][3]).upper())
+            Button(605, 540, 50, 40, pygame.key.name(SETTINGS["KEYS"][0]).upper()),
+            Button(665, 540, 50, 40, pygame.key.name(SETTINGS["KEYS"][1]).upper()),
+            Button(725, 540, 50, 40, pygame.key.name(SETTINGS["KEYS"][2]).upper()),
+            Button(785, 540, 50, 40, pygame.key.name(SETTINGS["KEYS"][3]).upper())
         ]
 
         self.btn_back = Button(WIDTH // 2 - 100, 640, 200, 50, "Back")
 
         self.all_btns = [
             self.btn_vol_dn, self.btn_vol_up, self.btn_hs_dn, self.btn_hs_up,
-            self.btn_dim_dn, self.btn_dim_up, self.btn_spd_dn, self.btn_spd_up,
+            self.btn_dim_dn, self.btn_dim_up, self.btn_spd_dn, self.btn_spd_up, self.btn_ind_tog,
             self.btn_off_m5, self.btn_off_m1, self.btn_off_p1, self.btn_off_p5,
             self.btn_back
         ]
@@ -105,24 +109,28 @@ class GlobalSettingsMenu:
         pygame.draw.rect(self.screen, (20, 22, 28), panel_rect, border_radius=12)
         pygame.draw.rect(self.screen, (60, 65, 80), panel_rect, width=2, border_radius=12)
 
-        _draw_section_header(self.screen, "AUDIO", 110, 180, 940)
-        _draw_setting_row(self.screen, "Music Volume", 150, f"{int(SETTINGS['music_vol'] * 100)}%", progress_ratio=SETTINGS['music_vol'])
-        _draw_setting_row(self.screen, "Hitsound Volume", 210, f"{int(SETTINGS.get('hitsound_vol', 0.5) * 100)}%", progress_ratio=SETTINGS.get("hitsound_vol", 0.5))
+        _draw_section_header(self.screen, "AUDIO", 100, 180, 940)
+        _draw_setting_row(self.screen, "Music Volume", 140, f"{int(SETTINGS['music_vol'] * 100)}%", progress_ratio=SETTINGS['music_vol'])
+        _draw_setting_row(self.screen, "Hitsound Volume", 190, f"{int(SETTINGS.get('hitsound_vol', 0.5) * 100)}%", progress_ratio=SETTINGS.get("hitsound_vol", 0.5))
 
-        _draw_section_header(self.screen, "GAMEPLAY", 270, 180, 940)
-        _draw_setting_row(self.screen, "Background Dim", 310, f"{int(SETTINGS.get('bg_dim', 0.7) * 100)}%", progress_ratio=SETTINGS.get("bg_dim", 0.7))
-        _draw_setting_row(self.screen, "Scroll Speed", 370, str(SETTINGS["scroll_speed"]), progress_ratio=SETTINGS["scroll_speed"] / 40.0)
+        _draw_section_header(self.screen, "GAMEPLAY", 240, 180, 940)
+        _draw_setting_row(self.screen, "Background Dim", 270, f"{int(SETTINGS.get('bg_dim', 0.7) * 100)}%", progress_ratio=SETTINGS.get("bg_dim", 0.7))
+        _draw_setting_row(self.screen, "Scroll Speed", 320, str(SETTINGS["scroll_speed"]), progress_ratio=SETTINGS["scroll_speed"] / 40.0)
 
-        _draw_section_header(self.screen, "CALIBRATION", 430, 180, 940)
-        _draw_setting_row(self.screen, "Audio Offset", 470, f"{SETTINGS['audio_offset']} ms", val_box_w=160)
+        # Draw label manually to match the interactive toggle button row
+        lbl_surf = assets.fonts["small"].render("Early/Late Indicator", True, (200, 200, 220))
+        self.screen.blit(lbl_surf, (180, 380))
 
-        _draw_section_header(self.screen, "CONTROLS", 530, 180, 940)
+        _draw_section_header(self.screen, "CALIBRATION", 420, 180, 940)
+        _draw_setting_row(self.screen, "Audio Offset", 450, f"{SETTINGS['audio_offset']} ms", val_box_w=160)
+
+        _draw_section_header(self.screen, "CONTROLS", 510, 180, 940)
         lbl_surf = assets.fonts["regular"].render("Lane Keybinds", True, (200, 200, 220))
-        self.screen.blit(lbl_surf, (180, 555))
+        self.screen.blit(lbl_surf, (180, 545))
 
         if self.waiting_for_key != -1:
             wait_surf = assets.fonts["small"].render("Press any key...", True, (255, 255, 0))
-            self.screen.blit(wait_surf, (390, 560))
+            self.screen.blit(wait_surf, (390, 550))
 
         for btn in self.all_btns + self.key_btns:
             btn.draw(self.screen)
@@ -177,6 +185,11 @@ class GlobalSettingsMenu:
             elif self.btn_spd_dn.handle_event(event):
                 SETTINGS["scroll_speed"] = max(1, SETTINGS["scroll_speed"] - 1)
                 save_settings()
+            elif self.btn_ind_tog.handle_event(event):
+                # Instantly flip setting and update the button text
+                SETTINGS["show_early_late"] = not SETTINGS.get("show_early_late", True)
+                self.btn_ind_tog.text = "ON" if SETTINGS["show_early_late"] else "OFF"
+                save_settings()
             elif self.btn_off_m5.handle_event(event):
                 SETTINGS["audio_offset"] -= 5
                 save_settings()
@@ -207,21 +220,25 @@ class PauseSettingsMenu:
         self.screen = screen
         self.engine = engine
 
-        self.btn_vol_dn = Button(550, 220, 40, 40, "-")
-        self.btn_vol_up = Button(770, 220, 40, 40, "+")
-        self.btn_hs_dn = Button(550, 280, 40, 40, "-")
-        self.btn_hs_up = Button(770, 280, 40, 40, "+")
+        self.btn_vol_dn = Button(550, 190, 40, 40, "-")
+        self.btn_vol_up = Button(770, 190, 40, 40, "+")
+        self.btn_hs_dn = Button(550, 240, 40, 40, "-")
+        self.btn_hs_up = Button(770, 240, 40, 40, "+")
 
-        self.btn_dim_dn = Button(550, 380, 40, 40, "-")
-        self.btn_dim_up = Button(770, 380, 40, 40, "+")
-        self.btn_spd_dn = Button(550, 440, 40, 40, "-")
-        self.btn_spd_up = Button(770, 440, 40, 40, "+")
+        self.btn_dim_dn = Button(550, 320, 40, 40, "-")
+        self.btn_dim_up = Button(770, 320, 40, 40, "+")
+        self.btn_spd_dn = Button(550, 370, 40, 40, "-")
+        self.btn_spd_up = Button(770, 370, 40, 40, "+")
+
+        # Aligned perfectly with the center X (680) of the Pause Menu boxes
+        ind_text = "ON" if SETTINGS.get("show_early_late", True) else "OFF"
+        self.btn_ind_tog = Button(600, 420, 160, 40, ind_text)
 
         self.btn_back = Button(WIDTH // 2 - 100, 560, 200, 50, "Back")
 
         self.all_btns = [
             self.btn_vol_dn, self.btn_vol_up, self.btn_hs_dn, self.btn_hs_up,
-            self.btn_dim_dn, self.btn_dim_up, self.btn_spd_dn, self.btn_spd_up, self.btn_back
+            self.btn_dim_dn, self.btn_dim_up, self.btn_spd_dn, self.btn_spd_up, self.btn_ind_tog, self.btn_back
         ]
 
     def run(self) -> None:
@@ -240,13 +257,17 @@ class PauseSettingsMenu:
         pygame.draw.rect(self.screen, (20, 22, 28), panel_rect, border_radius=12)
         pygame.draw.rect(self.screen, (60, 65, 80), panel_rect, width=2, border_radius=12)
 
-        _draw_section_header(self.screen, "AUDIO", 180, 280, 840)
-        _draw_setting_row(self.screen, "Music Volume", 220, f"{int(SETTINGS['music_vol'] * 100)}%", progress_ratio=SETTINGS["music_vol"], val_box_w=160, center_x=680, label_x=280)
-        _draw_setting_row(self.screen, "Hitsound Volume", 280, f"{int(SETTINGS.get('hitsound_vol', 0.5) * 100)}%", progress_ratio=SETTINGS.get("hitsound_vol", 0.5), val_box_w=160, center_x=680, label_x=280)
+        _draw_section_header(self.screen, "AUDIO", 150, 280, 840)
+        _draw_setting_row(self.screen, "Music Volume", 190, f"{int(SETTINGS['music_vol'] * 100)}%", progress_ratio=SETTINGS["music_vol"], val_box_w=160, center_x=680, label_x=280)
+        _draw_setting_row(self.screen, "Hitsound Volume", 240, f"{int(SETTINGS.get('hitsound_vol', 0.5) * 100)}%", progress_ratio=SETTINGS.get("hitsound_vol", 0.5), val_box_w=160, center_x=680, label_x=280)
 
-        _draw_section_header(self.screen, "GAMEPLAY", 340, 280, 840)
-        _draw_setting_row(self.screen, "Background Dim", 380, f"{int(SETTINGS.get('bg_dim', 0.7) * 100)}%", progress_ratio=SETTINGS.get("bg_dim", 0.7), val_box_w=160, center_x=680, label_x=280)
-        _draw_setting_row(self.screen, "Scroll Speed", 440, str(SETTINGS["scroll_speed"]), progress_ratio=SETTINGS["scroll_speed"] / 40.0, val_box_w=160, center_x=680, label_x=280)
+        _draw_section_header(self.screen, "GAMEPLAY", 290, 280, 840)
+        _draw_setting_row(self.screen, "Background Dim", 320, f"{int(SETTINGS.get('bg_dim', 0.7) * 100)}%", progress_ratio=SETTINGS.get("bg_dim", 0.7), val_box_w=160, center_x=680, label_x=280)
+        _draw_setting_row(self.screen, "Scroll Speed", 370, str(SETTINGS["scroll_speed"]), progress_ratio=SETTINGS["scroll_speed"] / 40.0, val_box_w=160, center_x=680, label_x=280)
+
+        # Draw label manually to match the interactive toggle button row
+        lbl_surf = assets.fonts["small"].render("Early/Late Indicator", True, (200, 200, 220))
+        self.screen.blit(lbl_surf, (280, 430))
 
         info_surf = assets.fonts["tiny"].render("(Exit pause menu to apply gameplay changes)", True, (120, 120, 140))
         self.screen.blit(info_surf, info_surf.get_rect(center=(WIDTH // 2, 510)))
@@ -292,12 +313,17 @@ class PauseSettingsMenu:
             elif self.btn_spd_up.handle_event(event):
                 SETTINGS["scroll_speed"] = min(40, SETTINGS["scroll_speed"] + 1)
                 self.engine.scroll_speed = SETTINGS["scroll_speed"]
-                self.engine.approach_time = 15.0 / self.engine.scroll_speed
+                self.engine.approach_time = 10.0 / self.engine.scroll_speed
                 save_settings()
             elif self.btn_spd_dn.handle_event(event):
                 SETTINGS["scroll_speed"] = max(1, SETTINGS["scroll_speed"] - 1)
                 self.engine.scroll_speed = SETTINGS["scroll_speed"]
-                self.engine.approach_time = 15.0 / self.engine.scroll_speed
+                self.engine.approach_time = 10.0 / self.engine.scroll_speed
+                save_settings()
+            elif self.btn_ind_tog.handle_event(event):
+                # Instantly flip setting and update the button text
+                SETTINGS["show_early_late"] = not SETTINGS.get("show_early_late", True)
+                self.btn_ind_tog.text = "ON" if SETTINGS["show_early_late"] else "OFF"
                 save_settings()
         return False
 
